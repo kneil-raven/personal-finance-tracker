@@ -6,30 +6,30 @@ import TextField from "./components/ui/TextField";
 import "./App.css";
 import Button from "./components/ui/Button";
 import CategoryList from "./components/CategoryList";
+import Card from "./components/ui/Card";
 
 function App() {
   // const [name, setName] = useState("");
   // const [age, setAge] = useState(0);
-  const [categories, setCategories]= useState([]);
+  const [categories, setCategories] = useState([]);
   const [newCategory, setNewCategory] = useState("");
 
   // Function to add a new category (handleAdd())
   function addNewCategory() {
-    if(newCategory.trim() === '') return;
+    if (newCategory.trim() === "") return;
     const newCat = {
       id: Date.now(),
       label: newCategory,
     };
 
-    setCategories([...categories, newCat])
-    setNewCategory('');
+    setCategories([...categories, newCat]);
+    setNewCategory("");
   }
 
   // Function to remove a category
   function removeCategory(id) {
-    setCategories(categories.filter(cat => cat.id !== id))
+    setCategories(categories.filter((cat) => cat.id !== id));
   }
-
 
   return (
     <div className="min-h-dvh bg-gray-300 text-gray-900 p-6">
@@ -59,6 +59,11 @@ function App() {
         placeholder='Enter amount...'
       /> */}
 
+      {/* Test Card component */}
+      <Card>
+        <Header title="Lists">{/* content */}</Header>
+      </Card>
+
       {/* Parent for CategoryList Component */}
       <div className="min-h-dvh bg-gray-50">
         <Header title="Immutable Updates" />
@@ -74,14 +79,9 @@ function App() {
           </div>
         </div>
 
-
-        {/* Category List */}
-        <CategoryList items={categories} onRemove={removeCategory}/>
-
+        {/* Category List without card component */}
+        <CategoryList items={categories} onRemove={removeCategory} />
       </div>
-
-
-
     </div>
   );
 }
